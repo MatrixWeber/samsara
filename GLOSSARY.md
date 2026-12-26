@@ -1,75 +1,75 @@
 # Samsara – Zyklen des Wandels
 
-Eine philosophisch inspirierte, vereinfachte Reflexions-Simulation für Erwachsene ohne Vorwissen. Sie macht erlebbar, wie Entscheidungen über mehrere Leben hinweg nachwirken.
+Eine philosophisch inspirierte, vereinfachte Reflexions-Simulation für Erwachsene ohne Vorwissen. Sie macht erlebbar, wie der Umgang mit Schönem und Schwerem über mehrere Leben hinweg nachwirkt.
 
 ## Language
 
 ### Kreislauf
 
 **Kreislauf**:
-Die Folge aller **Leben** einer Sitzung, vom ersten bis zum **Ausstieg** oder bis zum **Innehalten**.
+Die Folge aller **Leben** vom ersten bis zum **Ausstieg**.
 _Avoid_: Spiel, Durchgang, Karma
 
 **Leben**:
-Ein vollständiger Umlauf durch alle fünf **Themen** aus der Sicht eines einzelnen Menschen.
+Ein Tag am Himmel, an dem das **Licht** allen sechs **Begegnungen** einmal gegenübersteht.
 _Avoid_: Runde, Level, Zyklus, Inkarnation
 
 **Ausgangslage**:
-Die menschlichen Umstände, in denen ein **Leben** beginnt. Sie spiegelt die mitgebrachten **Muster** und ist weder Belohnung noch Strafe.
-_Avoid_: Bessere oder schlechtere Geburt, Schicksal, Startwerte
-
-**Wiederkehr**:
-Ein **Leben**, das erneut bei einem schon erlebten Menschen beginnt, weil dasselbe **Muster** vorherrscht.
-_Avoid_: Wiederholung, Neustart
-
-**Innehalten**:
-Das freiwillige Aufhören nach einem **Rückblick**, ohne dass der **Kreislauf** durchbrochen ist.
-_Avoid_: Abbruch, Aufgeben, Scheitern
+Was ein **Leben** aus den vorigen mitbekommt: **Muster**, Festgehaltenes und Gemiedenes. Sie ist weder Belohnung noch Strafe.
+_Avoid_: Schicksal, Startwerte
 
 **Ausstieg**:
-Ein möglicher Ausgang, bei dem der **Kreislauf** durchbrochen wird. Er folgt nachvollziehbar aus veränderten Entscheidungen über mehrere **Leben**.
-_Avoid_: Sieg, Gewinn, Erlösung, Ziel
+Der Ausgang, bei dem der **Kreislauf** durchbrochen wird, weil die **Muster** über mehrere **Leben** ruhig geworden sind.
+_Avoid_: Sieg, Gewinn, Erlösung
 
 ### Im Leben
 
-**Thema**:
-Eines der fünf Motive, die in jedem **Leben** wiederkehren: Begehren, Macht, Mitgefühl, Verlust und Loslassen.
-_Avoid_: Station, Kategorie, Prüfung
+**Licht**:
+Der Mensch, der das **Leben** lebt.
+_Avoid_: Spieler, Figur, Seele
 
-**Situation**:
-Eine kurze konkrete Szene zu einem **Thema**, die eine **Entscheidung** verlangt.
-_Avoid_: Frage, Aufgabe, Szenario
+**Begegnung**:
+Eines der sechs Motive, die in jedem **Leben** wiederkehren. Liebe, Erfolg und Macht sind schön, Angst, Leid anderer und Verlust sind dunkel.
+_Avoid_: Thema, Situation, Aufgabe
 
-**Entscheidung**:
-Die Handlung, die der Nutzer in einer **Situation** wählt. Sie ist nie richtig oder falsch.
-_Avoid_: Antwort, Lösung
+**Ausgang**:
+Wie das **Licht** mit einer **Begegnung** umgegangen ist. Kein Ausgang ist richtig oder falsch.
+_Avoid_: Antwort, Lösung, Ergebnis
+
+**Festhalten**:
+Einer schönen **Begegnung** folgen, wenn sie weiterzieht, und sie dadurch an sich binden.
+_Avoid_: Sammeln, Besitzen
+
+**Lösen**:
+Festgehaltenes gehen lassen.
+_Avoid_: Verlieren, Wegwerfen
+
+**Meiden**:
+Einer dunklen **Begegnung** fernbleiben. Sie kommt im nächsten **Leben** größer und näher zurück.
+_Avoid_: Verlieren, Scheitern
 
 ### Nachwirkung
 
 **Muster**:
-Eine Neigung, die durch **Entscheidungen** entsteht und in das nächste **Leben** mitgeht. Es gibt vier: Anhaftung, Klarheit, Unruhe und Gleichmut.
-_Avoid_: Punkte, Score, Karma, Eigenschaft
+Eine Neigung, die aus **Ausgängen** entsteht und ins nächste **Leben** mitgeht. Es gibt vier: Anhaftung, Unruhe, Klarheit und Gleichmut.
+_Avoid_: Punkte, Score, Karma
 
 **Anhaftung**:
-Das **Muster**, an Menschen, Dingen oder am eigenen Bild festzuhalten.
-_Avoid_: Gier, Liebe, Bindung
+Das **Muster**, Schönem hinterherzugehen und es festzuhalten.
+_Avoid_: Gier, Liebe
 
 **Unruhe**:
-Das **Muster**, getrieben zu sein. Dazu gehören auch Ausweichen, Ablenkung und kalter Rückzug.
+Das **Muster**, getrieben zu sein und auszuweichen.
 _Avoid_: Stress, Angst
 
 **Klarheit**:
-Das **Muster**, zu sehen, was geschieht, auch den eigenen Anteil daran.
-_Avoid_: Weisheit, Erleuchtung, Wissen
+Das **Muster**, zu sehen, was im Dunklen ist.
+_Avoid_: Weisheit, Erleuchtung
 
 **Gleichmut**:
-Das **Muster**, etwas da sein zu lassen, ohne es festzuhalten oder sich abzuwenden.
-_Avoid_: Gleichgültigkeit, Gelassenheit, Rückzug
-
-**Gewohnte Handlung**:
-Die Handlung in einer **Situation**, die durch starke **Anhaftung** oder **Unruhe** in den Vordergrund rückt. Sie legt die **Entscheidung** nie fest.
-_Avoid_: Standardoption, Zwang
+Das **Muster**, Schönes da sein zu lassen, ohne es festzuhalten.
+_Avoid_: Gleichgültigkeit, Rückzug
 
 **Rückblick**:
-Die Ansicht nach jedem **Leben**, in der die **Muster** erstmals benannt und auf **Entscheidungen** zurückgeführt werden.
-_Avoid_: Auswertung, Ergebnis, Bilanz
+Die Ansicht nach jedem **Leben**, die **Ausgänge** und veränderte **Muster** zeigt und sagt, ob der **Kreislauf** weiterläuft.
+_Avoid_: Auswertung, Bilanz

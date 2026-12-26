@@ -1,123 +1,100 @@
-import { MENSCHEN, MUSTER, MUSTERNAMEN, THEMEN } from './leben.js';
+import { AUSGAENGE, MUSTER, THEMEN } from './themen.js';
 
 export const REGELN = {
     start: { anhaftung: 55, unruhe: 50, klarheit: 30, gleichmut: 25 },
-    gewicht: 2, // Punkte je Wirkungsschritt einer Entscheidung
-    hoechstwandel: 18, // größte Änderung eines Musters in einem Leben
-    gewohnt: 45, // ab hier rückt Anhaftung oder Unruhe eine Handlung in den Vordergrund
-    oeffnet: 45, // ab hier öffnen Klarheit oder Gleichmut weitere Handlungen
+    wirkung: {
+        gelassen: { anhaftung: -6, gleichmut: 6 },
+        gehalten: { anhaftung: 7, gleichmut: -4 },
+        vorbei: { unruhe: 3, gleichmut: -2 },
+        angeschaut: { unruhe: -6, klarheit: 6 },
+        gemieden: { unruhe: 6, klarheit: -4 },
+    },
     merklich: 6, // ab hier gilt ein Muster im Rückblick als verändert
     niedrig: 35,
     ausgepraegt: 50,
-    themen: 3,
-    erblast: 2, // geerbter Hang zu Anhaftung und Unruhe je Thema
 };
+const namen = Object.keys(MUSTER);
+const moeglich = { schoen: ['gelassen', 'gehalten', 'vorbei'], dunkel: ['angeschaut', 'gemieden'] };
 
-export const vorherrschend = (muster) => MUSTER.reduce((a, b) => (muster[b] > muster[a] ? b : a));
-const klemme = (x, min, max) => Math.min(max, Math.max(min, x));
-const last = (schritt) => schritt.wirkung.anhaftung + schritt.wirkung.unruhe;
-
-function musterNach(start, schritte) {
-    return Object.fromEntries(MUSTER.map((m) => {
-        const summe = schritte.reduce((s, schritt) => s + schritt.wirkung[m], 0) * REGELN.gewicht;
-        return [m, klemme(start[m] + klemme(summe, -REGELN.hoechstwandel, REGELN.hoechstwandel), 0, 100)];
-    }));
+/** Was ein Leben aus den vorigen mitbekommt. */
+export function ausgangslage(leben) {
+    const letztes = leben.at(-1);
+    const schatten = {};
+    THEMEN.forEach(({ id }, t) => {
+        let n = 0;
+        while (leben.at(-1 - n)?.ausgaenge[t] === 'gemieden') n++;
+        schatten[id] = n;
+    });
+    return {
+        muster: letztes?.muster ?? REGELN.start,
+        traegt: THEMEN.filter((_, t) => letztes?.ausgaenge[t] === 'gehalten').map((x) => x.id),
+        schatten,
+    };
 }
 
-/** Die wählbaren Handlungen einer Situation, die gewohnte zuerst. */
-export function handlungen(situation, muster) {
-    const offen = situation.handlungen
-        .map(([text, folge, w, oeffner], index) => ({
-            index, text, folge, neu: Boolean(oeffner), oeffner,
-            wirkung: Object.fromEntries(MUSTER.map((m, i) => [m, w[i]])),
-        }))
-        .filter((h) => !h.oeffner || muster[h.oeffner] >= REGELN.oeffnet);
-    const hang = muster.unruhe > muster.anhaftung ? 'unruhe' : 'anhaftung';
-    if (muster[hang] < REGELN.gewohnt) return offen;
-    const gewohnt = offen.reduce((a, b) => (b.wirkung[hang] > a.wirkung[hang] ? b : a));
-    return [{ ...gewohnt, gewohnt: true }, ...offen.filter((h) => h !== gewohnt)];
-}
-
-function neuesLeben(bisher, start) {
-    const zuletzt = (mensch) => bisher.findLastIndex((l) => l.mensch === mensch);
-    const mensch = MENSCHEN.filter((m) => m.muster === vorherrschend(start))
-        .reduce((a, b) => (zuletzt(b) < zuletzt(a) ? b : a));
-    return { mensch, start, muster: start, schritte: [], zuvor: zuletzt(mensch) };
-}
-
-/** Berechnet den ganzen Kreislauf allein aus der Liste der Entscheidungen (Index je Situation). */
+/** Berechnet den ganzen Kreislauf allein aus den Ausgängen der Begegnungen je Leben. */
 export function nachspielen(wahl) {
-    const leben = [neuesLeben([], REGELN.start)];
-    for (const index of wahl) {
-        let l = leben.at(-1);
-        if (l.schritte.length === THEMEN.length) {
-            if (ausstieg(leben, leben.length - 1).erreicht) throw new RangeError('Der Kreislauf ist bereits durchbrochen.');
-            l = neuesLeben(leben, l.muster);
-            leben.push(l);
+    const leben = [];
+    for (const ausgaenge of wahl) {
+        if (leben.length && ausstieg(leben).erreicht) throw new RangeError('Der Kreislauf ist bereits durchbrochen.');
+        if (ausgaenge.length !== THEMEN.length || !THEMEN.every((x, t) => moeglich[x.art].includes(ausgaenge[t]))) {
+            throw new RangeError('Unbekannter Ausgang einer Begegnung.');
         }
-        const situation = l.mensch.situationen[l.schritte.length];
-        const handlung = handlungen(situation, l.muster).find((h) => h.index === index);
-        if (!handlung) throw new RangeError(`Handlung ${index} ist hier nicht wählbar.`);
-        const vorher = l.muster;
-        l.schritte.push(handlung);
-        l.muster = musterNach(l.start, l.schritte);
-        handlung.vorher = vorher;
-        handlung.nachher = l.muster;
+        const { muster: start } = ausgangslage(leben);
+        const muster = Object.fromEntries(namen.map((m) => {
+            const summe = ausgaenge.reduce((s, a) => s + (REGELN.wirkung[a][m] ?? 0), 0);
+            return [m, Math.min(100, Math.max(0, start[m] + summe))];
+        }));
+        leben.push({ start, muster, ausgaenge });
     }
     return leben;
 }
 
-/** Das Leben, das auf ein abgeschlossenes folgt. */
-export const naechstesLeben = (leben) => neuesLeben(leben, leben.at(-1).muster);
+const ruhig = (l) => Boolean(l) && !l.ausgaenge.includes('gehalten')
+    && l.muster.anhaftung <= REGELN.niedrig && l.muster.unruhe <= REGELN.niedrig
+    && l.muster.klarheit >= REGELN.ausgepraegt && l.muster.gleichmut >= REGELN.ausgepraegt;
 
-const ruhig = ({ muster: m }) => m.anhaftung <= REGELN.niedrig && m.unruhe <= REGELN.niedrig
-    && m.klarheit >= REGELN.ausgepraegt && m.gleichmut >= REGELN.ausgepraegt;
-
-/** Prüft die drei Bedingungen des Ausstiegs am Ende des Lebens i. */
-export function ausstieg(leben, i) {
-    const jetzt = ruhig(leben[i]);
-    const zuvor = i > 0 && ruhig(leben[i - 1]);
-    const gewandelt = THEMEN.filter((_, t) =>
-        last(leben[i].schritte[t]) < Math.max(REGELN.erblast, last(leben[0].schritte[t])));
-    return { jetzt, zuvor, gewandelt, erreicht: jetzt && zuvor && gewandelt.length >= REGELN.themen };
+/** Der Kreislauf bricht, wenn die Muster zwei Leben nacheinander ruhig sind. */
+export function ausstieg(leben) {
+    const jetzt = ruhig(leben.at(-1));
+    return { jetzt, erreicht: jetzt && ruhig(leben.at(-2)) };
 }
 
-const liste = (woerter) => (woerter.length < 2 ? woerter.join('') : `${woerter.slice(0, -1).join(', ')} und ${woerter.at(-1)}`);
+export const liste = (w) => (w.length < 2 ? w.join('') : `${w.slice(0, -1).join(', ')} und ${w.at(-1)}`);
 
-function begruendung({ jetzt, zuvor, gewandelt, erreicht }, m) {
-    if (erreicht) return `Zwei Leben nacheinander hatten Anhaftung und Unruhe wenig Gewicht, Klarheit und Gleichmut dagegen viel. Bei ${liste(gewandelt)} führen deine Entscheidungen weniger in Anhaftung und Unruhe als am Anfang.`;
-    if (jetzt && !zuvor) return 'Am Ende dieses Lebens haben Anhaftung und Unruhe wenig Gewicht. Ob das trägt, zeigt erst ein weiteres Leben.';
-    if (jetzt) return `Die Muster sind ruhig, aber nur in ${gewandelt.length} von ${THEMEN.length} Themen entscheidest du anders als am Anfang.`;
-    const stark = ['anhaftung', 'unruhe'].filter((x) => m[x] > REGELN.niedrig).map((x) => MUSTERNAMEN[x]);
-    const schwach = ['klarheit', 'gleichmut'].filter((x) => m[x] < REGELN.ausgepraegt).map((x) => MUSTERNAMEN[x]);
-    return [
-        stark.length && `${liste(stark)} ${stark.length > 1 ? 'halten' : 'hält'} die Bewegung in Gang.`,
-        schwach.length && `${liste(schwach)} ${schwach.length > 1 ? 'tragen' : 'trägt'} noch nicht weit.`,
-    ].filter(Boolean).join(' ');
+function begruendung(leben) {
+    const { jetzt, erreicht } = ausstieg(leben);
+    if (erreicht) return 'Zwei Leben lang hast du nichts mitgenommen, und Anhaftung und Unruhe blieben leise. Das hat sich über deine Leben aufgebaut.';
+    if (jetzt) return 'Zum ersten Mal zieht dich kaum etwas zurück. Ob das trägt, zeigt das nächste Leben.';
+    const { muster: m, ausgaenge } = leben.at(-1);
+    const mit = THEMEN.filter((_, t) => ausgaenge[t] === 'gehalten').map((x) => x.name);
+    const wieder = THEMEN.filter((_, t) => ausgaenge[t] === 'gemieden').map((x) => x.name);
+    const saetze = [
+        mit.length && `${liste(mit)} ${mit.length > 1 ? 'gehen' : 'geht'} mit dir.`,
+        wieder.length && `${liste(wieder)} ${wieder.length > 1 ? 'kommen' : 'kommt'} näher zurück.`,
+    ].filter(Boolean);
+    if (saetze.length) return saetze.join(' ');
+    const stark = ['anhaftung', 'unruhe'].filter((x) => m[x] > REGELN.niedrig);
+    const schwach = ['klarheit', 'gleichmut'].filter((x) => m[x] < REGELN.ausgepraegt);
+    return stark.length
+        ? `Alte Gewohnheit wirkt nach: ${liste(stark.map((x) => MUSTER[x]))}.`
+        : `${liste(schwach.map((x) => MUSTER[x]))} ${schwach.length > 1 ? 'tragen' : 'trägt'} noch nicht weit.`;
 }
 
-/** Was sich im abgeschlossenen Leben i verändert hat, und wodurch. */
-export function rueckblick(leben, i) {
-    const l = leben[i];
-    const wandel = MUSTER.map((m) => {
-        const differenz = l.muster[m] - l.start[m];
-        const richtung = Math.abs(differenz) < REGELN.merklich ? 0 : Math.sign(differenz);
-        const ursachen = richtung === 0 ? [] : l.schritte
-            .map((schritt, t) => ({ thema: THEMEN[t], text: schritt.text, kraft: schritt.wirkung[m] * richtung }))
-            .filter((u) => u.kraft > 0)
-            .sort((a, b) => b.kraft - a.kraft)
-            .slice(0, 2);
-        return { muster: m, vorher: l.start[m], nachher: l.muster[m], richtung, ursachen };
-    });
-    let vergleich = null;
-    for (let frueher = 0; frueher < i; frueher++) {
-        THEMEN.forEach((thema, t) => {
-            const abstand = last(l.schritte[t]) - last(leben[frueher].schritte[t]);
-            if (!vergleich || Math.abs(abstand) > Math.abs(vergleich.abstand)) {
-                vergleich = { thema, frueher, abstand, damals: leben[frueher].schritte[t].text, jetzt: l.schritte[t].text };
-            }
-        });
-    }
-    const ende = ausstieg(leben, i);
-    return { wandel, vergleich, ausstieg: ende.erreicht, grund: begruendung(ende, l.muster) };
+/** Was sich im letzten Leben verändert hat, und ob der Kreislauf weiterläuft. */
+export function rueckblick(leben) {
+    const l = leben.at(-1);
+    const zuvor = leben.at(-2);
+    return {
+        wandel: namen.map((m) => {
+            const d = l.muster[m] - l.start[m];
+            return { muster: m, vorher: l.start[m], nachher: l.muster[m], richtung: Math.abs(d) < REGELN.merklich ? 0 : Math.sign(d) };
+        }),
+        gruppen: Object.keys(AUSGAENGE)
+            .map((a) => ({ ausgang: a, themen: THEMEN.filter((_, t) => l.ausgaenge[t] === a).map((x) => x.name) }))
+            .filter((g) => g.themen.length),
+        anders: zuvor ? THEMEN.filter((_, t) => l.ausgaenge[t] !== zuvor.ausgaenge[t]).map((x) => x.name) : [],
+        erreicht: ausstieg(leben).erreicht,
+        grund: begruendung(leben),
+    };
 }

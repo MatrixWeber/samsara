@@ -3,43 +3,38 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Eine philosophisch inspirierte, vereinfachte Reflexions-Simulation über Entscheidungen, die nachwirken.">
+    <meta name="description" content="Eine philosophisch inspirierte, vereinfachte Reflexions-Simulation über Festhalten, Meiden und Loslassen.">
     <title>Samsara – Zyklen des Wandels</title>
     <link rel="icon" href="data:,">
 </head>
-<body>
-    <header>
-        <h1>Samsara <span>Zyklen des Wandels</span></h1>
-        <div>
-            <button id="hinweis-oeffnen" type="button">Vereinfachte Reflexions-Simulation</button>
-            <button id="neu" type="button" data-tat="neu" hidden>Neu beginnen</button>
-        </div>
-    </header>
+<body data-phase="start">
+    <canvas id="bild" tabindex="0" aria-label="Dein Licht über einem See. Pfeiltasten bewegen es, die Leertaste löst, was an ihm hängt."></canvas>
+    <p id="satz" aria-live="polite"></p>
+    <p id="ansage" aria-live="polite"></p>
 
     <main>
-        <section id="kreis" aria-label="Rad der Leben">
-            <div id="flaeche">
-                <svg id="rad" viewBox="-400 -400 800 800" aria-hidden="true"></svg>
-                <div id="mitte" aria-hidden="true"></div>
-            </div>
-            <nav id="frueher" aria-label="Frühere Leben" hidden></nav>
+        <section id="start">
+            <h1>Samsara</h1>
+            <p>Du bist ein Licht. Liebe, Angst, Erfolg und Verlust kommen vorbei und ziehen weiter. Was du festhältst oder meidest, begegnet dir im nächsten Leben wieder.</p>
+            <p>Ein Leben dauert gut eine Minute. Bewege dein Licht mit Maus, Finger oder Pfeiltasten.</p>
+            <button type="button" class="haupt" data-tat="lebe">Beginnen</button>
         </section>
-        <section id="blatt" aria-label="Dein Leben"></section>
+        <section id="rueckblick" aria-label="Rückblick" hidden></section>
     </main>
+    <button type="button" id="kennung" data-tat="hinweis">Vereinfachte Reflexions-Simulation. Was bedeutet das?</button>
 
     <dialog id="hinweis" aria-labelledby="hinweis-titel">
-        <h2 id="hinweis-titel">Ein Modell, keine Lehre</h2>
-        <p>Dies ist eine philosophisch inspirierte, vereinfachte Reflexions-Simulation.</p>
-        <p><strong>Samsara</strong> bezeichnet in mehreren indischen Traditionen, darunter Hinduismus, Buddhismus und Jainismus, den Kreislauf von Geburt, Tod und Wiedergeburt. Ihre Lehren dazu unterscheiden sich deutlich. Diese App gibt keine davon verbindlich wieder.</p>
-        <p>Die vier Muster, ihre Zahlen und die Regel für den Ausstieg sind für diese Simulation erfunden. Sie messen nichts an dir. Die App ist weder Persönlichkeitstest noch Therapie.</p>
-        <h3>Wie das Modell rechnet</h3>
-        <ul id="regeln"></ul>
-        <form method="dialog"><button class="weiter" autofocus>Schließen</button></form>
-    </dialog>
-
-    <dialog id="damals" aria-label="Früheres Leben">
-        <div id="damals-inhalt"></div>
-        <form method="dialog"><button class="weiter" autofocus>Schließen</button></form>
+        <h2 id="hinweis-titel" tabindex="-1" autofocus>Worum es geht</h2>
+        <p><strong>Samsara</strong> heißt in mehreren indischen Traditionen der Kreislauf aus Geburt, Tod und Wiedergeburt. Im Buddhismus gilt vor allem das Anhaften als das, was ihn in Gang hält. Man kann die Leben hier auch als Tage oder Lebensabschnitte lesen, in denen sich Gewohnheiten wiederholen.</p>
+        <table>
+            <tr><th>Schönem folgen, wenn es weiterzieht</th><td>Es hängt an dir, wird grau und macht dich schwer.</td></tr>
+            <tr><th>Da sein und es ziehen lassen</th><td>Es wird ein Stern und bleibt am Himmel.</td></tr>
+            <tr><th>Dunklem ausweichen</th><td>Es kommt im nächsten Leben größer und näher wieder.</td></tr>
+            <tr><th>Hingehen und bleiben</th><td>Es öffnet sich und zeigt, was darin ist.</td></tr>
+        </table>
+        <p>Daraus entstehen vier Muster. Anhaftung zieht dein Licht mit, Unruhe verkürzt die Begegnungen, Klarheit lässt ins Dunkle sehen, Gleichmut gibt Schönem mehr Zeit. Der Kreislauf bricht, wenn zwei Leben nacheinander nichts mehr an dir hängt, Anhaftung und Unruhe leise und Klarheit und Gleichmut deutlich sind. Zufall spielt keine Rolle.</p>
+        <p>Dies ist eine philosophisch inspirierte, vereinfachte Reflexions-Simulation: keine Lehre, kein Persönlichkeitstest, keine Therapie. Die Regeln sind für sie erfunden. Dein Stand bleibt nur in diesem Browser.</p>
+        <form method="dialog"><button class="haupt">Schließen</button></form>
     </dialog>
     <script type="module" src="/src/main.js"></script>
 </body>

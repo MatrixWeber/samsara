@@ -6,13 +6,10 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 8098",
     "build": "vite build",
-    "test": "vitest run",
-    "skizzen": "vite build skizzen --config vite.config.js --outDir ../dist-skizzen --emptyOutDir"
+    "test": "vitest run"
   },
   "dependencies": {
-    "@fontsource/alegreya": "^6.0.0",
-    "@fontsource/alegreya-sans": "^6.0.0",
-    "three": "^0.188.0"
+    "@fontsource/alegreya": "^6.0.0"
   },
   "devDependencies": {
     "vite": "^8.4.6",
