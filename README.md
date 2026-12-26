@@ -2,7 +2,9 @@
 
 Du bist ein Licht am Himmel. Liebe, Angst, Erfolg, Leid anderer, Macht und Verlust kommen vorbei und ziehen weiter. Was du festhältst oder meidest, begegnet dir im nächsten Leben wieder.
 
-Samsara ist eine ruhige, interaktive Web-App über Anhaftung, Wiederkehr und Loslassen. Sie läuft im Browser und braucht nach dem Bauen kein Internet.
+Samsara ist eine ruhige, interaktive Web-App über Anhaftung, Wiederkehr und Loslassen. Sie läuft im Browser, ohne Anmeldung und ohne Installation.
+
+**▶ [Jetzt ausprobieren](https://matrixweber.github.io/samsara/)**
 
 ![Das Licht links, rechts die dunkle Begegnung „Leid anderer“, am Himmel die Sterne früherer Leben](docs/bilder/begegnung.jpg)
 
@@ -48,7 +50,7 @@ Der Kreislauf bricht, wenn die Muster zwei Leben nacheinander ruhig sind und nic
 | Touch | Ziehen | Tippen |
 | Tastatur | Pfeiltasten | Leertaste oder Enter |
 
-## Starten
+## Selbst bauen
 
 Voraussetzung ist [Node.js](https://nodejs.org) ab Version 22.12.
 
@@ -59,7 +61,7 @@ npm install
 npm run build
 ```
 
-Danach `dist/index.html` per Doppelklick öffnen. Die Datei enthält alles und braucht keinen Server.
+Danach `dist/index.html` per Doppelklick öffnen. Die Datei enthält alles und braucht weder Server noch Internet.
 
 Der Spielstand liegt nur in deinem Browser. Die App sendet keine Daten. „Neu beginnen“ löscht den Stand.
 
@@ -79,3 +81,9 @@ Gebaut mit JavaScript, Canvas und [Vite](https://vite.dev), ohne Framework.
 - `src/main.js`: Bedienung, Hinweise und Ansichten
 
 Die Begriffe erklärt das [Glossar](GLOSSARY.md). Warum der Ausstieg nie zufällig ist, steht in [ADR 0001](docs/adr/0001-ausstieg-aus-entscheidungen.md).
+
+Jeder Push auf `master` wird getestet, gebaut und auf GitHub Pages veröffentlicht.
+
+## Lizenz
+
+[MIT](LICENSE). Die eingebettete Schrift [Alegreya](https://github.com/huertatipografica/Alegreya) steht unter der SIL Open Font License 1.1.
