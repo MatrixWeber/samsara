@@ -1,7 +1,7 @@
 import './style.css';
 import { buehne } from './bild.js';
 import { ausgangslage, ausstieg, nachspielen, rueckblick } from './modell.js';
-import { SPRACHEN, T, begruendung, gemerkteSprache, kuerzel, merkeSprache, sprich, themen } from './sprachen.js';
+import { SPRACHEN, T, begruendung, gewuenschteSprache, kuerzel, merkeSprache, sprich, themen } from './sprachen.js';
 import { neuerTag } from './tag.js';
 import { THEMEN } from './themen.js';
 
@@ -182,7 +182,8 @@ function lauf(ms) {
     } else bild.still(leben, t, phase === 'start' ? 0.08 : 0.93);
 }
 
-sprich(gemerkteSprache());
+sprich(gewuenschteSprache());
+if (new URLSearchParams(location.search).has('lang')) merkeSprache();
 $('sprache').value = kuerzel;
 beschrifte();
 bild.mass();

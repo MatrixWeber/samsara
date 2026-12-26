@@ -208,10 +208,15 @@ export function sprich(k) {
     kuerzel = Object.hasOwn(SPRACHEN, k) ? k : STANDARD;
     T = SPRACHEN[kuerzel];
 }
-export function gemerkteSprache() {
+/** Sprache aus ?lang= der Adresse, sonst die zuletzt gewählte. */
+export function gewuenschteSprache() {
+    const verlinkt = new URLSearchParams(globalThis.location?.search).get('lang');
+    if (Object.hasOwn(SPRACHEN, verlinkt)) return verlinkt;
     try { return localStorage.getItem(SPEICHER); } catch { return null; /* Speicher gesperrt: Standardsprache */ }
 }
 export function merkeSprache() {
+    // Sonst gewinnt beim Neuladen wieder das alte ?lang= der Adresse.
+    globalThis.history?.replaceState(null, '', `?lang=${kuerzel}`);
     try { localStorage.setItem(SPEICHER, kuerzel); } catch { /* gilt dann nur bis zum Neuladen */ }
 }
 

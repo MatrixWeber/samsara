@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ausgangslage, ausstieg, nachspielen, rueckblick } from '../src/modell.js';
-import { SPRACHEN, STANDARD, begruendung, kuerzel, sprich } from '../src/sprachen.js';
+import { SPRACHEN, STANDARD, begruendung, gewuenschteSprache, kuerzel, merkeSprache, sprich } from '../src/sprachen.js';
 import { neuerTag } from '../src/tag.js';
 
 const zumDing = (tag, phasen) => {
@@ -115,3 +115,23 @@ describe('Sprachen', () => {
     });
 });
 
+
+describe('Sprachwahl', () => {
+    afterEach(() => { vi.unstubAllGlobals(); sprich(STANDARD); });
+
+    it('nimmt ?lang= vor der gemerkten Sprache, Unbekanntes zählt nicht', () => {
+        vi.stubGlobal('localStorage', { getItem: () => 'es' });
+        vi.stubGlobal('location', { search: '?lang=de' });
+        expect(gewuenschteSprache()).toBe('de');
+        vi.stubGlobal('location', { search: '?lang=xx' });
+        expect(gewuenschteSprache()).toBe('es');
+    });
+    it('ersetzt ?lang= in der Adresse beim Wechsel', () => {
+        const replaceState = vi.fn();
+        vi.stubGlobal('history', { replaceState });
+        vi.stubGlobal('localStorage', { setItem: vi.fn() });
+        sprich('ru');
+        merkeSprache();
+        expect(replaceState).toHaveBeenCalledWith(null, '', '?lang=ru');
+    });
+});
