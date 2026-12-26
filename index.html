@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Eine philosophisch inspirierte, vereinfachte Reflexions-Simulation über Entscheidungen, die nachwirken.">
+    <title>Samsara – Zyklen des Wandels</title>
+    <link rel="icon" href="data:,">
+</head>
+<body>
+    <header>
+        <h1>Samsara <span>Zyklen des Wandels</span></h1>
+        <div>
+            <button id="hinweis-oeffnen" type="button">Vereinfachte Reflexions-Simulation</button>
+            <button id="neu" type="button" data-tat="neu" hidden>Neu beginnen</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="kreis" aria-label="Rad der Leben">
+            <div id="flaeche">
+                <svg id="rad" viewBox="-400 -400 800 800" aria-hidden="true"></svg>
+                <div id="mitte" aria-hidden="true"></div>
+            </div>
+            <nav id="frueher" aria-label="Frühere Leben" hidden></nav>
+        </section>
+        <section id="blatt" aria-label="Dein Leben"></section>
+    </main>
+
+    <dialog id="hinweis" aria-labelledby="hinweis-titel">
+        <h2 id="hinweis-titel">Ein Modell, keine Lehre</h2>
+        <p>Dies ist eine philosophisch inspirierte, vereinfachte Reflexions-Simulation.</p>
+        <p><strong>Samsara</strong> bezeichnet in mehreren indischen Traditionen, darunter Hinduismus, Buddhismus und Jainismus, den Kreislauf von Geburt, Tod und Wiedergeburt. Ihre Lehren dazu unterscheiden sich deutlich. Diese App gibt keine davon verbindlich wieder.</p>
+        <p>Die vier Muster, ihre Zahlen und die Regel für den Ausstieg sind für diese Simulation erfunden. Sie messen nichts an dir. Die App ist weder Persönlichkeitstest noch Therapie.</p>
+        <h3>Wie das Modell rechnet</h3>
+        <ul id="regeln"></ul>
+        <form method="dialog"><button class="weiter" autofocus>Schließen</button></form>
+    </dialog>
+
+    <dialog id="damals" aria-label="Früheres Leben">
+        <div id="damals-inhalt"></div>
+        <form method="dialog"><button class="weiter" autofocus>Schließen</button></form>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
