@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ausgangslage, ausstieg, nachspielen, rueckblick } from '../src/modell.js';
+import { SPRACHEN, STANDARD, begruendung, kuerzel, sprich } from '../src/sprachen.js';
 import { neuerTag } from '../src/tag.js';
 
 const zumDing = (tag, phasen) => {
@@ -90,7 +91,27 @@ describe('Rückblick', () => {
         const r = rueckblick(nachspielen([lebe([], festhalten)]));
         expect(Object.fromEntries(r.wandel.map((w) => [w.muster, w.richtung]))).toEqual({ anhaftung: 1, unruhe: 1, klarheit: -1, gleichmut: -1 });
         expect(r.erreicht).toBe(false);
-        expect(r.grund).toBe('Liebe, Erfolg und Macht gehen mit dir. Angst, Leid anderer und Verlust kommen näher zurück.');
+        expect(r.grund).toEqual({ art: 'offen', mit: ['liebe', 'erfolg', 'macht'], wieder: ['angst', 'leid', 'verlust'] });
+    });
+});
+
+describe('Sprachen', () => {
+    const form = (x) => (x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, form(v)])) : 0);
+    it('sind alle vollständig', () => {
+        for (const s of Object.values(SPRACHEN)) expect(form(s)).toEqual(form(SPRACHEN.de));
+    });
+    it('beginnen mit Englisch und fallen bei Unbekanntem darauf zurück', () => {
+        expect(STANDARD).toBe('en');
+        for (const k of [null, 'fr', 'toString']) { sprich('de'); sprich(k); expect(kuerzel).toBe('en'); }
+    });
+    it.each([
+        ['en', 'Love and Power go with you. Loss returns, closer than before.'],
+        ['de', 'Liebe und Macht gehen mit dir. Verlust kommt näher zurück.'],
+        ['es', 'Amor y Poder van contigo. Pérdida vuelve más cerca.'],
+        ['ru', 'Любовь и Власть идут дальше с тобой. Утрата вернётся ещё ближе.'],
+    ])('beugen Ein- und Mehrzahl: %s', (k, satz) => {
+        sprich(k);
+        expect(begruendung({ art: 'offen', mit: ['liebe', 'macht'], wieder: ['verlust'] })).toBe(satz);
     });
 });
 

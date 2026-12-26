@@ -13,7 +13,7 @@ export const REGELN = {
     niedrig: 35,
     ausgepraegt: 50,
 };
-const namen = Object.keys(MUSTER);
+const mitAusgang = (ausgaenge, a) => THEMEN.filter((_, t) => ausgaenge[t] === a).map((x) => x.id);
 const moeglich = { schoen: ['gelassen', 'gehalten', 'vorbei'], dunkel: ['angeschaut', 'gemieden'] };
 
 /** Was ein Leben aus den vorigen mitbekommt. */
@@ -27,7 +27,7 @@ export function ausgangslage(leben) {
     });
     return {
         muster: letztes?.muster ?? REGELN.start,
-        traegt: THEMEN.filter((_, t) => letztes?.ausgaenge[t] === 'gehalten').map((x) => x.id),
+        traegt: mitAusgang(letztes?.ausgaenge ?? [], 'gehalten'),
         schatten,
     };
 }
@@ -41,7 +41,7 @@ export function nachspielen(wahl) {
             throw new RangeError('Unbekannter Ausgang einer Begegnung.');
         }
         const { muster: start } = ausgangslage(leben);
-        const muster = Object.fromEntries(namen.map((m) => {
+        const muster = Object.fromEntries(MUSTER.map((m) => {
             const summe = ausgaenge.reduce((s, a) => s + (REGELN.wirkung[a][m] ?? 0), 0);
             return [m, Math.min(100, Math.max(0, start[m] + summe))];
         }));
@@ -60,25 +60,17 @@ export function ausstieg(leben) {
     return { jetzt, erreicht: jetzt && ruhig(leben.at(-2)) };
 }
 
-export const liste = (w) => (w.length < 2 ? w.join('') : `${w.slice(0, -1).join(', ')} und ${w.at(-1)}`);
-
+/** Warum der Kreislauf weiterläuft oder bricht, als Kennungen. Den Satz bildet sprachen.js. */
 function begruendung(leben) {
     const { jetzt, erreicht } = ausstieg(leben);
-    if (erreicht) return 'Zwei Leben lang hast du nichts mitgenommen, und Anhaftung und Unruhe blieben leise. Das hat sich über deine Leben aufgebaut.';
-    if (jetzt) return 'Zum ersten Mal zieht dich kaum etwas zurück. Ob das trägt, zeigt das nächste Leben.';
+    if (jetzt) return { art: erreicht ? 'erreicht' : 'ruhig' };
     const { muster: m, ausgaenge } = leben.at(-1);
-    const mit = THEMEN.filter((_, t) => ausgaenge[t] === 'gehalten').map((x) => x.name);
-    const wieder = THEMEN.filter((_, t) => ausgaenge[t] === 'gemieden').map((x) => x.name);
-    const saetze = [
-        mit.length && `${liste(mit)} ${mit.length > 1 ? 'gehen' : 'geht'} mit dir.`,
-        wieder.length && `${liste(wieder)} ${wieder.length > 1 ? 'kommen' : 'kommt'} näher zurück.`,
-    ].filter(Boolean);
-    if (saetze.length) return saetze.join(' ');
+    const mit = mitAusgang(ausgaenge, 'gehalten');
+    const wieder = mitAusgang(ausgaenge, 'gemieden');
+    if (mit.length || wieder.length) return { art: 'offen', mit, wieder };
     const stark = ['anhaftung', 'unruhe'].filter((x) => m[x] > REGELN.niedrig);
-    const schwach = ['klarheit', 'gleichmut'].filter((x) => m[x] < REGELN.ausgepraegt);
-    return stark.length
-        ? `Alte Gewohnheit wirkt nach: ${liste(stark.map((x) => MUSTER[x]))}.`
-        : `${liste(schwach.map((x) => MUSTER[x]))} ${schwach.length > 1 ? 'tragen' : 'trägt'} noch nicht weit.`;
+    if (stark.length) return { art: 'stark', muster: stark };
+    return { art: 'schwach', muster: ['klarheit', 'gleichmut'].filter((x) => m[x] < REGELN.ausgepraegt) };
 }
 
 /** Was sich im letzten Leben verändert hat, und ob der Kreislauf weiterläuft. */
@@ -86,14 +78,14 @@ export function rueckblick(leben) {
     const l = leben.at(-1);
     const zuvor = leben.at(-2);
     return {
-        wandel: namen.map((m) => {
+        wandel: MUSTER.map((m) => {
             const d = l.muster[m] - l.start[m];
             return { muster: m, vorher: l.start[m], nachher: l.muster[m], richtung: Math.abs(d) < REGELN.merklich ? 0 : Math.sign(d) };
         }),
-        gruppen: Object.keys(AUSGAENGE)
-            .map((a) => ({ ausgang: a, themen: THEMEN.filter((_, t) => l.ausgaenge[t] === a).map((x) => x.name) }))
+        gruppen: AUSGAENGE
+            .map((a) => ({ ausgang: a, themen: mitAusgang(l.ausgaenge, a) }))
             .filter((g) => g.themen.length),
-        anders: zuvor ? THEMEN.filter((_, t) => l.ausgaenge[t] !== zuvor.ausgaenge[t]).map((x) => x.name) : [],
+        anders: zuvor ? THEMEN.filter((_, t) => l.ausgaenge[t] !== zuvor.ausgaenge[t]).map((x) => x.id) : [],
         erreicht: ausstieg(leben).erreicht,
         grund: begruendung(leben),
     };

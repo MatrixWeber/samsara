@@ -1,8 +1,9 @@
 import './style.css';
 import { buehne } from './bild.js';
-import { ausgangslage, ausstieg, liste, nachspielen, rueckblick } from './modell.js';
+import { ausgangslage, ausstieg, nachspielen, rueckblick } from './modell.js';
+import { SPRACHEN, T, begruendung, gemerkteSprache, kuerzel, merkeSprache, sprich, themen } from './sprachen.js';
 import { neuerTag } from './tag.js';
-import { AUSGAENGE, MUSTER, THEMEN } from './themen.js';
+import { THEMEN } from './themen.js';
 
 const SPEICHER = 'samsara-licht';
 const AUSSTIEGSDAUER = 11;
@@ -39,26 +40,18 @@ function sage(text, sekunden = 6) {
 
 // Kurze Hinweise beim ersten Vorkommen, danach spricht nur noch das Bild.
 const gehoert = new Set();
-const HINWEISE = {
-    liebe: 'Etwas kommt. Beweg dein Licht dorthin.',
-    angst: 'Du kannst wegbleiben. Oder hingehen und dableiben.',
-    geht: 'Es zieht weiter. Folgst du, bindest du es an dich.',
-    gebunden: 'Jetzt hängt es an dir. Tippen löst es.',
-    offen: 'Aus der Nähe sieht es anders aus.',
-};
 function hinweis(k) {
     if (gehoert.has(k)) return;
     gehoert.add(k);
-    sage(HINWEISE[k]);
+    sage(T.hinweise[k]);
 }
 function auftakt() {
     const { traegt, schatten, muster } = lage;
-    const name = (id) => THEMEN.find((x) => x.id === id).name;
-    const dunkles = THEMEN.filter((x) => schatten[x.id]).map((x) => x.name);
-    if (traegt.length) return `${liste(traegt.map(name))} ${traegt.length > 1 ? 'sind' : 'ist'} noch da. Tippen löst.`;
-    if (dunkles.length) return `Näher als zuvor: ${liste(dunkles)}.`;
-    if (muster.klarheit >= 50) return 'Die Luft ist klarer.';
-    return 'Es ist leichter geworden.';
+    const dunkles = THEMEN.filter((x) => schatten[x.id]).map((x) => x.id);
+    if (traegt.length) return T.nochDa(themen(traegt), traegt.length);
+    if (dunkles.length) return T.naeher(themen(dunkles));
+    if (muster.klarheit >= 50) return T.klarer;
+    return T.leichter;
 }
 
 function zeige(p) {
@@ -76,7 +69,7 @@ function lebe() {
     tag = neuerTag(lage, leben.length, bild.feld.W, bild.feld.H);
     $('bild').focus();
     if (leben.length) sage(auftakt(), 7);
-    else if (!gehoert.size) sage('Du bist das Licht.', 4);
+    else if (!gehoert.size) sage(T.du, 4);
 }
 function lebensende() {
     merke([...wahl, tag.ausgaenge()]);
@@ -89,7 +82,7 @@ function rad() {
     const ort = (t, r) => { const w = (t / 6) * 2 * Math.PI - Math.PI / 2; return `${(Math.cos(w) * r).toFixed(1)} ${(Math.sin(w) * r).toFixed(1)}`; };
     const { erreicht } = ausstieg(leben);
     const frueher = leben.slice(0, -1).slice(-4).reverse();
-    return `<svg viewBox="-205 -205 410 410" role="img" aria-label="Rad deiner Leben. Außen das letzte, innen die früheren.">
+    return `<svg viewBox="-205 -205 410 410" role="img" aria-label="${T.rad}">
         <circle class="ring${erreicht ? ' offen' : ''}" r="152" pathLength="100"/>
         ${frueher.map((l, n) => l.ausgaenge.map((a, t) => `<circle class="punkt ${a}" r="${6.5 - n}" transform="translate(${ort(t, 92 - n * 19)})"/>`).join('')).join('')}
         ${THEMEN.map((x, t) => {
@@ -98,26 +91,40 @@ function rad() {
                 <circle r="39"/><path class="zeichen" fill-rule="evenodd" transform="scale(.56)" d="${a === 'angeschaut' ? x.inneres : x.bild}"/></g>`;
         }).join('')}</svg>`;
 }
-function zeigeRueckblick() {
+function schreibeRueckblick() {
     const r = rueckblick(leben);
-    const wort = { '-1': 'löst sich', 0: 'kaum verändert', 1: 'verfestigt sich' };
     $('rueckblick').innerHTML = `
         <div id="rad">${rad()}</div>
         <div id="worte">
-            <p class="ort">${leben.length}. Leben</p>
-            <h2 tabindex="-1">${r.erreicht ? 'Der Kreislauf ist durchbrochen.' : 'Der Kreislauf läuft weiter.'}</h2>
-            <p>${r.grund}</p>
-            <ul class="gruppen">${r.gruppen.map((x) => `<li class="${x.ausgang}"><span>${AUSGAENGE[x.ausgang]}</span> ${liste(x.themen)}</li>`).join('')}</ul>
-            ${r.anders.length ? `<p class="anders">Anders als im Leben davor: ${liste(r.anders)}.</p>` : ''}
-            <dl>${r.wandel.map((w) => `<div><dt>${MUSTER[w.muster]}</dt><dd>${wort[w.richtung]}</dd>
+            <p class="ort">${T.leben(leben.length)}</p>
+            <h2 tabindex="-1">${r.erreicht ? T.durchbrochen : T.weiter}</h2>
+            <p>${begruendung(r.grund)}</p>
+            <ul class="gruppen">${r.gruppen.map((x) => `<li class="${x.ausgang}"><span>${T.ausgaenge[x.ausgang]}</span> ${themen(x.themen)}</li>`).join('')}</ul>
+            ${r.anders.length ? `<p class="anders">${T.anders(themen(r.anders))}</p>` : ''}
+            <dl>${r.wandel.map((w) => `<div><dt>${T.muster[w.muster]}</dt><dd>${T.wandel[w.richtung]}</dd>
                 <i style="--vorher:${w.vorher}%;--jetzt:${w.nachher}%"></i></div>`).join('')}</dl>
-            <div class="knoepfe">${r.erreicht ? '' : '<button type="button" class="haupt" data-tat="lebe">Nächstes Leben</button>'}
-                <button type="button" class="${r.erreicht ? 'haupt' : ''}" data-tat="neu">Neu beginnen</button></div>
+            <div class="knoepfe">${r.erreicht ? '' : `<button type="button" class="haupt" data-tat="lebe">${T.naechstes}</button>`}
+                <button type="button" class="${r.erreicht ? 'haupt' : ''}" data-tat="neu">${T.neu}</button></div>
         </div>`;
+}
+function zeigeRueckblick() {
+    schreibeRueckblick();
     zeige('rueckblick');
     $('rueckblick').scrollTop = 0;
     $('rueckblick').querySelector('h2').focus({ preventScroll: true });
 }
+
+function beschrifte() {
+    document.documentElement.lang = kuerzel;
+    document.title = T.titel;
+    for (const e of document.querySelectorAll('[data-t]')) e.innerHTML = T[e.dataset.t];
+    $('bild').ariaLabel = T.bild;
+    $('rueckblick').ariaLabel = T.rueckblick;
+    $('sprache').ariaLabel = T.wahl;
+    if (phase === 'rueckblick') schreibeRueckblick();
+}
+$('sprache').innerHTML = Object.entries(SPRACHEN).map(([k, s]) => `<option value="${k}" lang="${k}">${s.sprache}</option>`).join('');
+$('sprache').addEventListener('change', (e) => { sprich(e.target.value); merkeSprache(); beschrifte(); });
 
 document.addEventListener('click', ({ target }) => {
     const tat = target.closest('[data-tat]')?.dataset.tat;
@@ -162,8 +169,8 @@ function lauf(ms) {
         tag.ziel.y += (tasten.has('ArrowDown') - tasten.has('ArrowUp')) * v;
         tag.schritt(dt);
         for (const { art, thema } of tag.meldungen()) {
-            if (art === 'kommt') { $('ansage').textContent = thema.name; if (HINWEISE[thema.id]) hinweis(thema.id); }
-            if (HINWEISE[art]) hinweis(art);
+            if (art === 'kommt') { $('ansage').textContent = T.themen[thema.id]; if (T.hinweise[thema.id]) hinweis(thema.id); }
+            if (T.hinweise[art]) hinweis(art);
             if (art === 'offen' || art === 'geloest') bild.stiebe(tag.dinge.findLast((d) => d.thema === thema && d.phase === 'steigt'), art === 'offen' ? [169, 200, 255] : [255, 207, 122]);
         }
         bild.tag(tag, leben, lage.muster, t, dt);
@@ -175,6 +182,9 @@ function lauf(ms) {
     } else bild.still(leben, t, phase === 'start' ? 0.08 : 0.93);
 }
 
+sprich(gemerkteSprache());
+$('sprache').value = kuerzel;
+beschrifte();
 bild.mass();
 if (leben.length) zeigeRueckblick(); else zeige('start');
 requestAnimationFrame(lauf);

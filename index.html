@@ -1,40 +1,42 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Eine philosophisch inspirierte, vereinfachte Reflexions-Simulation über Festhalten, Meiden und Loslassen.">
-    <title>Samsara – Zyklen des Wandels</title>
+    <meta name="description" content="A philosophically inspired, simplified reflection simulation about holding on, avoiding and letting go.">
+    <title>Samsara – Cycles of Change</title>
     <link rel="icon" href="data:,">
 </head>
 <body data-phase="start">
-    <canvas id="bild" tabindex="0" aria-label="Dein Licht über einem See. Pfeiltasten bewegen es, die Leertaste löst, was an ihm hängt."></canvas>
+    <!-- Texte mit data-t kommen aus src/sprachen.js. -->
+    <canvas id="bild" tabindex="0"></canvas>
     <p id="satz" aria-live="polite"></p>
     <p id="ansage" aria-live="polite"></p>
 
+    <select id="sprache"></select>
     <main>
         <section id="start">
-            <h1>Samsara</h1>
-            <p>Du bist ein Licht. Liebe, Angst, Erfolg und Verlust kommen vorbei und ziehen weiter. Was du festhältst oder meidest, begegnet dir im nächsten Leben wieder.</p>
-            <p>Ein Leben dauert gut eine Minute. Bewege dein Licht mit Maus, Finger oder Pfeiltasten.</p>
-            <button type="button" class="haupt" data-tat="lebe">Beginnen</button>
+            <h1 data-t="name"></h1>
+            <p data-t="start1"></p>
+            <p data-t="start2"></p>
+            <button type="button" class="haupt" data-tat="lebe" data-t="beginnen"></button>
         </section>
-        <section id="rueckblick" aria-label="Rückblick" hidden></section>
+        <section id="rueckblick" hidden></section>
     </main>
-    <button type="button" id="kennung" data-tat="hinweis">Vereinfachte Reflexions-Simulation. Was bedeutet das?</button>
+    <button type="button" id="kennung" data-tat="hinweis" data-t="kennung"></button>
 
     <dialog id="hinweis" aria-labelledby="hinweis-titel">
-        <h2 id="hinweis-titel" tabindex="-1" autofocus>Worum es geht</h2>
-        <p><strong>Samsara</strong> heißt in mehreren indischen Traditionen der Kreislauf aus Geburt, Tod und Wiedergeburt. Im Buddhismus gilt vor allem das Anhaften als das, was ihn in Gang hält. Man kann die Leben hier auch als Tage oder Lebensabschnitte lesen, in denen sich Gewohnheiten wiederholen.</p>
+        <h2 id="hinweis-titel" tabindex="-1" autofocus data-t="worum"></h2>
+        <p data-t="samsara"></p>
         <table>
-            <tr><th>Schönem folgen, wenn es weiterzieht</th><td>Es hängt an dir, wird grau und macht dich schwer.</td></tr>
-            <tr><th>Da sein und es ziehen lassen</th><td>Es wird ein Stern und bleibt am Himmel.</td></tr>
-            <tr><th>Dunklem ausweichen</th><td>Es kommt im nächsten Leben größer und näher wieder.</td></tr>
-            <tr><th>Hingehen und bleiben</th><td>Es öffnet sich und zeigt, was darin ist.</td></tr>
+            <tr><th data-t="folgen"></th><td data-t="folgenDann"></td></tr>
+            <tr><th data-t="lassen"></th><td data-t="lassenDann"></td></tr>
+            <tr><th data-t="meiden"></th><td data-t="meidenDann"></td></tr>
+            <tr><th data-t="bleiben"></th><td data-t="bleibenDann"></td></tr>
         </table>
-        <p>Daraus entstehen vier Muster. Anhaftung zieht dein Licht mit, Unruhe verkürzt die Begegnungen, Klarheit lässt ins Dunkle sehen, Gleichmut gibt Schönem mehr Zeit. Der Kreislauf bricht, wenn zwei Leben nacheinander nichts mehr an dir hängt, Anhaftung und Unruhe leise und Klarheit und Gleichmut deutlich sind. Zufall spielt keine Rolle.</p>
-        <p>Dies ist eine philosophisch inspirierte, vereinfachte Reflexions-Simulation: keine Lehre, kein Persönlichkeitstest, keine Therapie. Die Regeln sind für sie erfunden. Dein Stand bleibt nur in diesem Browser.</p>
-        <form method="dialog"><button class="haupt">Schließen</button></form>
+        <p data-t="regeln"></p>
+        <p data-t="kennzeichnung"></p>
+        <form method="dialog"><button class="haupt" data-t="schliessen"></button></form>
     </dialog>
     <script type="module" src="/src/main.js"></script>
 </body>

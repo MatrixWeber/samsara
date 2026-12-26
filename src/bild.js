@@ -1,5 +1,6 @@
 import { THEMEN } from './themen.js';
 import { DAUER, sternort } from './tag.js';
+import { T } from './sprachen.js';
 
 const OBEN = [[24, 22, 58], [58, 104, 150], [66, 58, 118], [6, 8, 24]];
 const UNTEN = [[236, 138, 112], [250, 216, 164], [240, 104, 72], [28, 26, 62]];
@@ -104,7 +105,7 @@ export function buehne(c) {
         misch('source-over');
         g.globalAlpha = Math.max(0, a); g.font = `${Math.max(25, 19 / feld.E)}px Alegreya, serif`; g.textAlign = 'center';
         g.shadowColor = 'rgba(8,8,30,.9)'; g.shadowBlur = 10 * feld.E; g.fillStyle = '#fff8ea';
-        g.fillText(d.thema.name, d.x, d.y + 88 + (d.last ?? 0) * 14); g.shadowBlur = 0; g.globalAlpha = 1;
+        g.fillText(T.themen[d.thema.id], d.x, d.y + 88 + (d.last ?? 0) * 14); g.shadowBlur = 0; g.globalAlpha = 1;
     }
 
     function schoen(d, t, licht) {

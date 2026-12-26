@@ -1,58 +1,60 @@
-# Samsara – Zyklen des Wandels
+# Samsara – Cycles of Change
 
-Du bist ein Licht am Himmel. Liebe, Angst, Erfolg, Leid anderer, Macht und Verlust kommen vorbei und ziehen weiter. Was du festhältst oder meidest, begegnet dir im nächsten Leben wieder.
+*[Deutsche Fassung](README.de.md)*
 
-Samsara ist eine ruhige, interaktive Web-App über Anhaftung, Wiederkehr und Loslassen. Sie läuft im Browser, ohne Anmeldung und ohne Installation.
+You are a light in the sky. Love, fear, success, others’ suffering, power and loss come by and move on. Whatever you hold on to or avoid will meet you again in your next life.
 
-**▶ [Jetzt ausprobieren](https://matrixweber.github.io/samsara/)**
+Samsara is a calm, interactive web app about attachment, recurrence and letting go. It runs in the browser, with no sign-up and no installation. Available in English, German, Spanish and Russian.
 
-![Das Licht links, rechts die dunkle Begegnung „Leid anderer“, am Himmel die Sterne früherer Leben](docs/bilder/begegnung.jpg)
+**▶ [Try it now](https://matrixweber.github.io/samsara/)**
 
-> **Philosophisch inspirierte, vereinfachte Reflexions-Simulation.** Sie ist keine religiöse Lehre, kein Persönlichkeitstest und keine Therapie. Die Regeln sind für diese App erfunden.
+![The light on the left, the dark encounter “Others’ suffering” on the right, stars from earlier lives in the sky](docs/bilder/begegnung.jpg)
 
-**In English:** *Samsara is a calm, interactive browser piece about attachment, recurrence and letting go. You are a light; what you cling to or avoid returns in your next life. The cycle breaks only through changed behaviour over several lives, never by chance. The interface is in German.*
+> **A philosophically inspired, simplified reflection simulation.** It is not a religious teaching, not a personality test and not therapy. Its rules are invented for this app.
 
-## Worum es geht
+## What it is about
 
-In mehreren indischen Traditionen bezeichnet Samsara den Kreislauf aus Geburt, Tod und Wiedergeburt. Die App macht daraus eine Frage zum Ausprobieren: Was passiert, wenn ich Schönes festhalte und Schwerem ausweiche, und was, wenn nicht?
+In several Indian traditions, samsara is the cycle of birth, death and rebirth. The app turns it into a question you can try out: what happens if I hold on to what is beautiful and avoid what is hard, and what if I don’t?
 
-Ein Leben dauert gut eine Minute. Du bewegst dein Licht, und es kommt darauf an, wohin:
+A life takes a little over a minute. You move your light, and what matters is where:
 
-| Was du tust | Was geschieht |
+| What you do | What happens |
 |---|---|
-| Schönem folgen, wenn es weiterzieht | Es hängt an dir, macht dich schwer und kommt ins nächste Leben mit. |
-| Bei Schönem sein und es ziehen lassen | Es wird ein Stern und bleibt am Himmel. |
-| Dunklem ausweichen | Es kommt im nächsten Leben größer und näher zurück. |
-| Zu Dunklem hingehen und bleiben | Es öffnet sich und zeigt, was darin ist. |
+| Follow something beautiful as it moves on | It clings to you, weighs you down and comes along into your next life. |
+| Be with something beautiful and let it go | It becomes a star and stays in the sky. |
+| Avoid something dark | It returns in your next life, larger and closer. |
+| Go to something dark and stay | It opens and shows what is inside. |
 
-![Zweites Leben: Drei festgehaltene Dinge hängen grau am Licht](docs/bilder/festgehalten.jpg)
+![Second life: three things held on to hang grey from the light](docs/bilder/festgehalten.jpg)
 
-## Muster und Ausstieg
+## Patterns and the way out
 
-Aus deinem Umgang mit den Begegnungen entstehen vier Muster, die das nächste Leben verändern:
+How you meet these encounters forms four patterns that change your next life:
 
-- **Anhaftung** zieht dein Licht dem Schönen hinterher.
-- **Unruhe** verkürzt schöne Begegnungen und lässt das Licht zittern.
-- **Klarheit** lässt dich sehen, was im Dunklen ist.
-- **Gleichmut** gibt Schönem mehr Zeit.
+- **Attachment** pulls your light after beautiful things.
+- **Restlessness** shortens beautiful encounters and makes your light tremble.
+- **Clarity** lets you see what is in the dark.
+- **Equanimity** gives beautiful things more time.
 
-Nach jedem Leben zeigt ein Rückblick, was sich verfestigt oder gelöst hat und ob der Kreislauf weiterläuft.
+After each life, a short review shows what has grown or faded and whether the cycle continues.
 
-![Rückblick: Rad mit sechs Begegnungen, daneben die Veränderung der vier Muster](docs/bilder/rueckblick.jpg)
+![Review: a wheel with six encounters, next to it the change in the four patterns](docs/bilder/rueckblick.jpg)
 
-Der Kreislauf bricht, wenn die Muster zwei Leben nacheinander ruhig sind und nichts mehr an dir hängt, frühestens nach dem dritten Leben. Zufall spielt keine Rolle, und Nichtstun reicht nicht.
+The cycle breaks when your patterns are calm for two lives in a row and nothing clings to you any more, after the third life at the earliest. Chance plays no part, and doing nothing is not enough.
 
-## Bedienung
+## Controls
 
-| | Bewegen | Festgehaltenes lösen |
+| | Move | Release what clings to you |
 |---|---|---|
-| Maus | Zeiger bewegen | Klicken |
-| Touch | Ziehen | Tippen |
-| Tastatur | Pfeiltasten | Leertaste oder Enter |
+| Mouse | Move the pointer | Click |
+| Touch | Drag | Tap |
+| Keyboard | Arrow keys | Space or Enter |
 
-## Selbst bauen
+Choose the language at the top left, on the start page or in the review.
 
-Voraussetzung ist [Node.js](https://nodejs.org) ab Version 22.12.
+## Build it yourself
+
+You need [Node.js](https://nodejs.org) 22.12 or later.
 
 ```sh
 git clone https://github.com/MatrixWeber/samsara.git
@@ -61,29 +63,32 @@ npm install
 npm run build
 ```
 
-Danach `dist/index.html` per Doppelklick öffnen. Die Datei enthält alles und braucht weder Server noch Internet.
+Then open `dist/index.html` with a double-click. The file contains everything and needs neither a server nor the internet.
 
-Der Spielstand liegt nur in deinem Browser. Die App sendet keine Daten. „Neu beginnen“ löscht den Stand.
+Your progress and language stay in your browser. The app sends no data. “Start over” deletes your progress.
 
-## Entwickeln
+## Development
 
 ```sh
 npm run dev   # http://127.0.0.1:8098
-npm test      # Tagesablauf, Muster, Ausstieg, Rückblick
+npm test      # course of a life, patterns, way out, review, languages
 ```
 
-Gebaut mit JavaScript, Canvas und [Vite](https://vite.dev), ohne Framework.
+Built with JavaScript, Canvas and [Vite](https://vite.dev), without a framework. Code comments and design documents are in German.
 
-- `src/themen.js`: die sechs Begegnungen, ihre Zeichen und Namen
-- `src/tag.js`: Ablauf eines Lebens, ohne Browser lauffähig
-- `src/modell.js`: Muster, Ausgangslage, Ausstieg und Rückblick, ohne Browser lauffähig
-- `src/bild.js`: Himmel, Licht und Begegnungen auf dem Canvas
-- `src/main.js`: Bedienung, Hinweise und Ansichten
+- `src/sprachen.js`: all texts in all languages
+- `src/themen.js`: the six encounters and their symbols
+- `src/tag.js`: the course of a life, runs without a browser
+- `src/modell.js`: patterns, starting conditions, way out and review, runs without a browser
+- `src/bild.js`: sky, light and encounters on the canvas
+- `src/main.js`: controls, hints and views
 
-Die Begriffe erklärt das [Glossar](GLOSSARY.md). Warum der Ausstieg nie zufällig ist, steht in [ADR 0001](docs/adr/0001-ausstieg-aus-entscheidungen.md).
+To add a language, copy one block in `src/sprachen.js` and translate it. The tests report missing texts. Alphabets other than Latin and Cyrillic also need a matching font in `src/style.css`. Corrections to the Spanish and Russian texts are welcome.
 
-Jeder Push auf `master` wird getestet, gebaut und auf GitHub Pages veröffentlicht.
+Terms are explained in the [glossary](GLOSSARY.md). [ADR 0001](docs/adr/0001-ausstieg-aus-entscheidungen.md) explains why the way out is never random.
 
-## Lizenz
+Every push to `master` is tested, built and published on GitHub Pages.
 
-[MIT](LICENSE). Die eingebettete Schrift [Alegreya](https://github.com/huertatipografica/Alegreya) steht unter der SIL Open Font License 1.1.
+## License
+
+[MIT](LICENSE). The embedded typeface [Alegreya](https://github.com/huertatipografica/Alegreya) is licensed under the SIL Open Font License 1.1.

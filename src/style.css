@@ -1,4 +1,5 @@
 @font-face { font-family: 'Alegreya'; src: url('@fontsource/alegreya/files/alegreya-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Alegreya'; src: url('@fontsource/alegreya/files/alegreya-cyrillic-400-normal.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 :root { --hell: #f6eddc; --gold: #ffcf7a; --blau: #a9c8ff; --grau: #a29ba8; --nacht: #0b0d22; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -15,6 +16,9 @@ canvas:focus-visible, h2:focus-visible { outline: none; }
 #satz { position: fixed; inset: auto 0 6%; padding: 0 24px; text-align: center; font-size: clamp(22px, 2.3vw, 30px); text-shadow: 0 1px 14px rgb(5 5 20 / 90%), 0 0 4px rgb(5 5 20 / 70%); opacity: 0; transition: opacity 1s; pointer-events: none; }
 #satz.da { opacity: 1; }
 #kennung { position: fixed; top: 10px; right: 18px; font-size: 16px; text-shadow: 0 0 8px rgb(5 5 20 / 90%); }
+#sprache { position: fixed; z-index: 1; top: 10px; left: 18px; font: inherit; font-size: 16px; color: var(--hell); background: rgb(8 9 28 / 45%); border: 1px solid rgb(246 237 220 / 40%); border-radius: 3px; padding: 7px 8px; cursor: pointer; }
+#sprache option { background: var(--nacht); }
+body:is([data-phase='tag'], [data-phase='ausstieg']) #sprache { display: none; }
 #ansage { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 #start { position: fixed; inset: 0; overflow: auto; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px; padding: 60px clamp(24px, 9vw, 150px); background: linear-gradient(100deg, rgb(14 13 40 / 82%), rgb(14 13 40 / 35%) 60%, transparent); }
@@ -77,9 +81,11 @@ dialog button.haupt:hover { background: #3b3d78; }
 
 @media (max-width: 860px) {
     #start { background: linear-gradient(rgb(14 13 40 / 40%), rgb(14 13 40 / 80%)); }
-    #rueckblick { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 18px; padding: 54px 22px 28px; }
+    #rueckblick { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 18px; padding: 54px 22px 0; }
     #rad svg { width: min(100%, 33dvh); }
+    .knoepfe { position: sticky; bottom: 0; margin: 0 -22px; padding: 12px 22px; background: #0a0b20; }
     dialog { padding: 24px 20px; }
+    #kennung { max-width: calc(100% - 160px); padding: 3px 0; font-size: 15px; line-height: 1.25; text-align: right; }
 }
-@media (max-width: 420px) { dl { gap: 12px 18px; } dl div { gap: 0 5px; } dt { font-size: 17px; } dd { font-size: 14px; white-space: nowrap; } }
+@media (max-width: 420px) { dl { gap: 12px 18px; } dl div { gap: 0 5px; } dt { font-size: 16px; } dd { font-size: 13px; white-space: nowrap; } }
 @media (prefers-reduced-motion: reduce) { #rueckblick { animation: none; } }
