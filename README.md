@@ -13,6 +13,10 @@ npm test        # Ausstieg, Wiederkehr, Situationen, Rückblick
 
 Der Stand liegt nur im Browser. „Neu beginnen“ löscht ihn.
 
+## Skizzen
+
+`npm run skizzen` erzeugt `dist-skizzen/index.html`: vier spielbare Entwürfe für eine neue Richtung, nicht Teil der App. Quellen in `skizzen/`.
+
 ## Aufbau
 
 - `src/leben.js`: alle Menschen, Situationen, Handlungen und ihre Wirkungen. Texte hier ändern, danach `npm test`.
