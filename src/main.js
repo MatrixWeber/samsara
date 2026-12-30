@@ -154,8 +154,13 @@ $('bild').addEventListener('keydown', (e) => {
 });
 addEventListener('keyup', (e) => tasten.delete(e.key));
 addEventListener('blur', () => tasten.clear());
-// Die Größe des Feldes gilt je Leben. Beim Drehen des Geräts beginnt das laufende Leben neu.
-addEventListener('resize', () => { bild.mass(); if (tag) lebe(); });
+// Auch eine ein- oder ausfahrende Browserleiste ändert die Größe. Das laufende Leben geht weiter.
+addEventListener('resize', () => {
+    if (!$('bild').clientWidth || !$('bild').clientHeight) return;
+    bild.mass();
+    bild.neu();
+    tag?.passeAn(bild.feld.W, bild.feld.H);
+});
 
 let zuletzt = performance.now();
 function lauf(ms) {

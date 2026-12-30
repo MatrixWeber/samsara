@@ -41,6 +41,24 @@ describe.each([['quer', [1230, 692]], ['Handy hochkant', [900, 1948]]])('Ein Leb
     });
 });
 
+describe('Größenwechsel im laufenden Leben', () => {
+    it.each([['Browserleiste', [900, 1948], [900, 1818]], ['Drehen', [900, 1948], [2532, 1170]]])('%s: das Leben geht weiter und alles bleibt im Feld', (_, vorher, nachher) => {
+        const tag = neuerTag(ausgangslage([]), 0, ...vorher);
+        while (tag.zeit < 16) { zuwenden(tag); tag.schritt(1 / 60); }
+        const { zeit } = tag, anteil = tag.licht.y / vorher[1];
+        tag.passeAn(...nachher);
+        expect(tag.zeit).toBe(zeit);
+        expect(tag.licht.y / nachher[1]).toBeCloseTo(anteil);
+        while (!tag.fertig) {
+            zuwenden(tag);
+            tag.schritt(1 / 60);
+            expect(tag.licht.x).toBeLessThanOrEqual(nachher[0]);
+            expect(tag.licht.y).toBeLessThanOrEqual(nachher[1]);
+        }
+        expect(tag.ausgaenge()).toEqual(['gelassen', 'angeschaut', 'gelassen', 'angeschaut', 'gelassen', 'angeschaut']);
+    });
+});
+
 describe('Nachwirkung', () => {
     const fest = ['gehalten', 'gemieden', 'gehalten', 'gemieden', 'gehalten', 'gemieden'];
 

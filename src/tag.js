@@ -104,6 +104,14 @@ export function neuerTag({ muster, traegt, schatten }, nr, W, H) {
             for (const d of dinge) bewege(d, dt);
             dinge = dinge.filter((d) => !((d.phase === 'sinkt' || d.phase === 'fort') && d.t > 4));
         },
+        /** Neue Bildschirmgröße: Alles behält seinen Platz im Verhältnis zum Feld, das Leben läuft weiter. */
+        passeAn(w, h) {
+            const fx = w / W, fy = h / H;
+            W = w;
+            H = h;
+            const orte = new Set([licht, ziel, ...dinge.flatMap((d) => [d, d.von, d.ort])]);
+            for (const o of orte) if (o) { o.x *= fx; o.y *= fy; }
+        },
         /** Löst, was am längsten am Licht hängt. */
         loese() {
             const d = gebunden()[0];
